@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #4facfe, #00f2fe);
+            padding: 20px;
+        }
+
+        h2 {
+            color: white;
+        }
+
+        .box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .habit {
+            background: #f5f5f5;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 8px;
+        }
+
+        a {
+            margin-left: 20px;
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>👋 Welcome, {{ current_user.username }}</h2>
+
+<div class="box">
+    <h3>Add New Habit</h3>
+    <form action="/add" method="POST">
+        <input type="text" name="habit" placeholder="Habit Name" required>
+        <button type="submit">Add</button>
+    </form>
+</div>
+
+<div class="box">
+    <h3>Your Habits</h3>
+
+    {% if habits %}
+        {% for habit in habits %}
+            <div class="habit">
+                {{ habit.name }}
+                <a href="/checkin/{{ habit.id }}">✔ Done</a>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No habits added yet</p>
+    {% endif %}
+
+</div>
+
+<a href="/analytics">📊 Analytics</a>
+<a href="/logout">Logout</a>
+
+</body>
+</html>
